@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="Kelola transaksi, anggaran, dan target keuangan dengan penyimpanan lokal atau akun Supabase milikmu.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>SakuPas — Atur uang, lebih tenang</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="assets/icons/sakupas.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/sakupas.svg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%AA%B4%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/finance.css">
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#beranda" aria-label="SakuPas, beranda"><span class="brand-mark" aria-hidden="true">S</span><span>SakuPas</span></a>
+    <div id="account-sync-status" class="privacy-pill" role="status" aria-live="polite"><span class="privacy-dot"></span><span id="account-status-text">Mode lokal di perangkat</span></div>
+    <div class="header-actions">
+      <button id="account-open" class="quiet-button" type="button">Masuk / Daftar</button>
+      <button id="cloud-refresh" class="quiet-button" type="button" hidden>Muat ulang data akun</button>
+      <button id="install-app" class="quiet-button" type="button" hidden>Pasang aplikasi</button>
+      <button id="profile-open" class="quiet-button" type="button" hidden>Profil</button>
+      <button id="account-logout" class="quiet-button" type="button" hidden>Keluar</button>
+      <button id="backup-export" class="quiet-button" type="button">Cadangkan data</button>
+      <button id="backup-import-trigger" class="quiet-button" type="button">Pulihkan</button>
+      <button id="recovery-export" class="quiet-button" type="button" hidden>Unduh data pemulihan</button>
+      <input id="backup-import" type="file" accept="application/json,.json" hidden>
+      <button id="theme-toggle" class="quiet-button" type="button" aria-pressed="false">Mode gelap</button>
+    </div>
+  </header>
+  <nav class="app-nav" aria-label="Navigasi utama">
+    <a href="#dashboard" data-section="dashboard">Ringkasan</a><a href="#transactions" data-section="transactions">Transaksi</a><a href="#monthly-budgets" data-section="monthly-budgets">Anggaran</a><a href="#goals" data-section="goals">Target</a><a href="#reports" data-section="reports">Laporan</a>
+  </nav>
+
+  <main class="page-shell" id="beranda">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="eyebrow">BUDGETING YANG LEBIH MEMBUMI</p>
+        <h1 id="page-title">Atur uang,<br><span>lebih tenang.</span></h1>
+        <p class="intro-text">Rencana keuangan yang menyesuaikan gaji dan biaya hidup di daerahmu. Mulai dari yang realistis—nggak harus sempurna.</p>
+      </div>
+      <div class="intro-art" aria-hidden="true"><div class="sun"></div><div class="art-card"><span>💸</span><i></i><i></i><i></i></div><div class="art-sparkle">✦</div></div>
+    </section>
+
+    <section id="dashboard" class="dashboard-section" aria-labelledby="dashboard-title">
+      <div class="section-heading dashboard-title"><span class="step-number">00</span><div><h2 id="dashboard-title">Ringkasan keuangan</h2><p>Angka hanya berasal dari transaksi yang kamu catat.</p></div><label class="month-picker">Periode <input id="selected-month" type="month"></label></div>
+      <div class="metrics-grid">
+        <article class="metric-card panel"><span>Pemasukan tercatat</span><strong id="metric-income">Rp0</strong></article>
+        <article class="metric-card panel"><span>Pengeluaran tercatat</span><strong id="metric-expense">Rp0</strong></article>
+        <article class="metric-card panel"><span>Saldo transaksi</span><strong id="metric-balance">Rp0</strong></article>
+        <article class="metric-card panel"><span>Target terkumpul</span><strong id="metric-savings">Rp0</strong></article>
+      </div>
+    </section>
+
+    <section class="setup-card panel" aria-label="Pengaturan pendapatan">
+      <div class="section-heading"><span class="step-number">01</span><div><h2>Mulai dari kondisimu</h2><p>Pilih domisili dan masukkan pendapatan bersih per bulan.</p></div></div>
+      <div class="setup-grid">
+        <label class="field"><span class="field-label">Domisili</span><span class="select-wrap"><select id="region-select" aria-label="Pilih domisili"></select></span></label>
+        <label class="field"><span class="field-label">Gaji bersih bulanan</span><span class="money-input"><span>Rp</span><input id="income-input" type="number" min="0" step="50000" inputmode="numeric" placeholder="Mengikuti UMR/UMP wilayah" aria-label="Gaji bersih bulanan dalam rupiah"></span></label>
+      </div>
+      <div class="income-status-row"><div id="income-status" class="income-status" aria-live="polite">Masukkan pendapatan untuk melihat perbandingan UMR.</div><button id="use-umr" class="text-button" type="button">Isi ulang UMR/UMP ↗</button></div>
+      <div id="umr-manual-wrap" class="umr-manual-wrap" hidden>
+        <label class="field"><span class="field-label">Nilai UMR/UMP resmi (opsional)</span><span class="money-input"><span>Rp</span><input id="umr-manual-input" type="number" min="0" step="1000" inputmode="numeric" placeholder="Masukkan dari sumber resmi"></span></label>
+        <small>Gunakan angka sesuai tahun dan keputusan resmi wilayahmu. Nilai ini hanya disimpan di browser.</small>
+      </div>
+    </section>
+
+    <section class="overview-grid" aria-label="Ringkasan anggaran">
+      <article class="balance-card panel" id="balance-card">
+        <div class="balance-top"><div><p class="card-kicker">SISA DARI RENCANA BULANAN</p><p id="balance-caption" class="balance-caption">Masukkan gaji untuk mulai membuat rencana.</p></div><span class="balance-icon" aria-hidden="true">✦</span></div>
+        <p class="balance-amount" id="balance-amount">Rp0</p>
+        <div class="balance-track" aria-hidden="true"><span id="balance-track-fill"></span></div>
+        <div class="balance-foot"><span id="spent-label">Terpakai Rp0</span><span id="income-label">dari Rp0</span></div>
+        <div id="budget-alert" class="budget-alert" role="status" hidden></div>
+      </article>
+      <article class="chart-card panel">
+        <div class="chart-heading"><div><p class="card-kicker">GAMBARAN RENCANA</p><h2>Ke mana uangmu?</h2></div><span class="chart-total" id="chart-total">Rp0</span></div>
+        <div class="chart-layout"><div class="donut" id="donut-chart" role="img" aria-label="Diagram alokasi anggaran"><div class="donut-hole"><strong id="chart-count">0</strong><span>pos</span></div></div><ul id="chart-legend" class="chart-legend"></ul></div>
+      </article>
+    </section>
+
+    <section id="transactions" class="feature-section panel" aria-labelledby="transactions-title">
+      <div class="feature-heading"><div><p class="card-kicker">CATATAN HARIAN</p><h2 id="transactions-title">Transaksi</h2><p class="section-help">Belum ada transaksi contoh. Catatan hanya muncul setelah kamu menambahkannya.</p></div></div>
+      <form id="transaction-form" class="transaction-form">
+        <label class="field"><span class="field-label">Jenis</span><select id="transaction-type" class="plain-input"><option value="expense">Pengeluaran</option><option value="income">Pemasukan</option></select></label>
+        <label class="field"><span class="field-label">Kategori</span><select id="transaction-category" class="plain-input"></select></label>
+        <label class="field"><span class="field-label">Nominal</span><span class="money-input"><span>Rp</span><input id="transaction-amount" type="number" min="1" step="1000" inputmode="numeric" required></span></label>
+        <label class="field"><span class="field-label">Tanggal</span><input id="transaction-date" class="plain-input" type="date" required></label>
+        <label class="field transaction-description"><span class="field-label">Catatan</span><input id="transaction-description" class="plain-input" type="text" maxlength="80" placeholder="Contoh: Belanja mingguan"></label>
+        <button class="button-primary" type="submit">Tambah transaksi</button>
+      </form>
+      <div class="list-heading"><h3>Riwayat periode ini</h3><span id="transaction-count">0 transaksi</span></div>
+      <div id="transaction-empty" class="empty-state">Belum ada transaksi pada periode ini.</div>
+      <ul id="transaction-list" class="transaction-list"></ul>
+    </section>
+
+    <section class="budget-section panel" aria-labelledby="budget-title">
+      <div class="budget-header"><div class="section-heading"><span class="step-number">02</span><div><h2 id="budget-title">Rincian anggaran</h2><p id="budget-subtitle">Rencana estimasi, bukan transaksi aktual.</p></div></div><button id="reset-button" class="quiet-button" type="button" title="Kembalikan ke rekomendasi awal">↺ <span>Reset</span></button></div>
+      <div class="budget-labels" aria-hidden="true"><span>POS PENGELUARAN</span><span>NOMINAL PER BULAN</span></div>
+      <div id="budget-list" class="budget-list"></div>
+      <button id="add-item" class="add-button" type="button"><span>＋</span> Tambah pos anggaran</button>
+      <div class="budget-total"><span>Total rencana</span><strong id="budget-total">Rp0</strong></div>
+      <p class="edit-hint">Tip: pilih nama pos untuk mengubah kategori. Perubahan tersimpan di perangkat ini dan disinkronkan saat kamu masuk.</p>
+    </section>
+
+    <section id="monthly-budgets" class="feature-section panel" aria-labelledby="monthly-budget-title">
+      <div class="feature-heading"><div><p class="card-kicker">PAGAR PENGELUARAN</p><h2 id="monthly-budget-title">Anggaran bulanan</h2><p class="section-help">Notifikasi muncul saat pengeluaran mencapai 80% atau melewati batas.</p></div></div>
+      <div id="budget-notices" class="budget-notices" role="status" aria-live="polite"></div>
+      <form id="monthly-budget-form" class="inline-form">
+        <label class="field"><span class="field-label">Kategori</span><select id="monthly-budget-category" class="plain-input"></select></label>
+        <label class="field"><span class="field-label">Batas per bulan</span><span class="money-input"><span>Rp</span><input id="monthly-budget-amount" type="number" min="1" step="10000" inputmode="numeric" required></span></label>
+        <button class="button-primary" type="submit">Simpan batas</button>
+      </form>
+      <div id="monthly-budget-list" class="monthly-budget-list"></div>
+      <div class="room-mode">
+        <div><h3>Mode Anak Kos</h3><p class="section-help">Buat batas awal dari estimasi biaya dasar wilayah. Kamu tetap bisa mengubahnya.</p></div>
+        <label class="switch-label"><input id="anak-kos-toggle" type="checkbox"><span>Aktifkan</span></label>
+        <button id="apply-anak-kos" class="button-secondary" type="button">Terapkan rekomendasi</button>
+      </div>
+    </section>
+
+    <section id="goals" class="feature-section panel" aria-labelledby="goals-title">
+      <div class="feature-heading goals-heading"><div><p class="card-kicker">LANGKAH KECIL, TUJUAN BESAR</p><h2 id="goals-title">Target tabungan</h2><p class="section-help">Buat target sendiri, termasuk dana darurat. Saldo berubah hanya setelah kamu mencatat setoran.</p></div><button id="emergency-goal" class="button-secondary" type="button">Buat target dana darurat</button></div>
+      <form id="goal-form" class="transaction-form goal-form">
+        <label class="field"><span class="field-label">Nama target</span><input id="goal-name" class="plain-input" type="text" maxlength="50" placeholder="Contoh: Dana darurat" required></label>
+        <label class="field"><span class="field-label">Target nominal</span><span class="money-input"><span>Rp</span><input id="goal-target" type="number" min="1" step="10000" inputmode="numeric" required></span></label>
+        <label class="field"><span class="field-label">Tanggal tujuan</span><input id="goal-date" class="plain-input" type="date"></label>
+        <button class="button-primary" type="submit">Tambah target</button>
+      </form>
+      <div id="goals-empty" class="empty-state">Belum ada target tabungan.</div>
+      <div id="goals-list" class="goals-list"></div>
+    </section>
+
+    <section id="reports" class="feature-section panel" aria-labelledby="reports-title">
+      <div class="feature-heading report-heading"><div><p class="card-kicker">LIHAT POLA KEUANGAN</p><h2 id="reports-title">Laporan</h2><p class="section-help">Grafik memakai transaksi yang kamu catat; pilih batang bulan untuk melihat rinciannya.</p></div>
+        <div class="report-actions"><button id="export-csv" class="button-secondary" type="button">CSV</button><button id="export-excel" class="button-secondary" type="button">Excel (.xml)</button><button id="print-report" class="button-primary" type="button">Simpan PDF</button></div>
+      </div>
+      <div class="report-grid">
+        <article class="report-card"><h3>Arus kas 6 bulan</h3><div id="monthly-chart" class="monthly-chart"></div><div class="chart-key"><span><i class="income-key"></i>Pemasukan</span><span><i class="expense-key"></i>Pengeluaran</span></div></article>
+        <article class="report-card"><h3>Pengeluaran per kategori</h3><div class="chart-layout"><div class="donut" id="category-chart" role="img" aria-label="Grafik pengeluaran per kategori"><div class="donut-hole"><strong id="category-total-count">0</strong><span>kategori</span></div></div><ul id="category-legend" class="chart-legend"></ul></div></article>
+      </div>
+      <p class="data-disclaimer">Laporan berdasarkan catatan lokal atau akun yang sedang aktif.</p>
+    </section>
+    <section class="actions-row" aria-label="Cetak atau ekspor laporan"><button id="legacy-csv" class="button-secondary" type="button">Unduh CSV anggaran</button><button id="legacy-print" class="button-secondary" type="button">Cetak rencana anggaran</button></section>
+    <p class="data-disclaimer">Angka UMR dan estimasi biaya hidup adalah referensi awal, bukan nasihat keuangan. Gunakan cadangan berkala untuk menjaga salinan data.</p>
+  </main>
+  <footer class="site-footer"><span>Dirancang untuk kehidupan nyata <span aria-hidden="true">♡</span></span><span>Masuk untuk menyinkronkan data dengan akunmu.</span></footer>
+  <nav class="bottom-nav" aria-label="Navigasi aplikasi">
+    <a href="#dashboard" data-section="dashboard" aria-current="location">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Ringkasan</span>
+    </a>
+    <a href="#transactions" data-section="transactions">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h4"/></svg>
+      <span>Transaksi</span>
+    </a>
+    <a href="#monthly-budgets" data-section="monthly-budgets">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 16v-4m4 4V8m4 8v-6m4 6V4"/></svg>
+      <span>Anggaran</span>
+    </a>
+    <a href="#goals" data-section="goals">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-4.4-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.6-8 11-8 11zM8 12h2l1.2-2.5L13 15l1.2-3H16"/></svg>
+      <span>Target</span>
+    </a>
+    <a href="#reports" data-section="reports">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg>
+      <span>Laporan</span>
+    </a>
+  </nav>
+
+  <dialog id="add-dialog" class="add-dialog">
+    <form method="dialog" id="add-form">
+      <div class="dialog-head"><div><p class="eyebrow">ANGGARANMU</p><h2>Tambah pos baru</h2></div><button class="close-button" value="cancel" aria-label="Tutup">×</button></div>
+      <label class="field"><span class="field-label">Nama pos</span><input id="new-name" class="plain-input" maxlength="40" placeholder="Contoh: Kirim orang tua" required></label>
+      <label class="field"><span class="field-label">Kategori</span><select id="new-category" class="plain-input"><option value="Kebutuhan pokok">Kebutuhan pokok</option><option value="Kewajiban">Kewajiban / cicilan</option><option value="Tabungan">Tabungan</option><option value="Gaya hidup">Gaya hidup</option></select></label>
+      <label class="field"><span class="field-label">Nominal per bulan</span><span class="money-input"><span>Rp</span><input id="new-amount" type="number" min="0" step="10000" inputmode="numeric" placeholder="0"></span></label>
+      <button class="button-primary dialog-submit" value="default">Tambahkan pos</button>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="account-dialog" class="account-dialog">
+    <div class="dialog-head">
+      <div><p class="eyebrow">AKUN SAKUPAS</p><h2 id="account-dialog-title">Masuk ke akun</h2></div>
+      <button id="account-dialog-close" class="close-button" type="button" aria-label="Tutup">×</button>
+    </div>
+    <p id="account-notice" class="account-notice" role="status" aria-live="polite"></p>
+    <div id="account-tabs" class="account-tabs" role="tablist" aria-label="Pilihan akun">
+      <button id="login-tab" type="button" role="tab" aria-selected="true">Masuk</button>
+      <button id="register-tab" type="button" role="tab" aria-selected="false">Daftar</button>
+    </div>
+    <form id="login-form" class="account-form">
+      <label class="field"><span class="field-label">Email</span><input id="login-email" class="plain-input" type="email" autocomplete="email" maxlength="254" required></label>
+      <label class="field"><span class="field-label">Password</span><input id="login-password" class="plain-input" type="password" autocomplete="current-password" required></label>
+      <button class="button-primary" type="submit">Masuk</button>
+      <button id="forgot-password-open" class="text-button" type="button">Lupa password?</button>
+    </form>
+    <form id="register-form" class="account-form" hidden>
+      <label class="field"><span class="field-label">Nama lengkap</span><input id="register-name" class="plain-input" type="text" autocomplete="name" maxlength="80" required></label>
+      <label class="field"><span class="field-label">Email</span><input id="register-email" class="plain-input" type="email" autocomplete="email" maxlength="254" required></label>
+      <label class="field"><span class="field-label">Password (minimal 8 karakter)</span><input id="register-password" class="plain-input" type="password" autocomplete="new-password" minlength="8" required></label>
+      <label class="field"><span class="field-label">Konfirmasi password</span><input id="register-confirm-password" class="plain-input" type="password" autocomplete="new-password" minlength="8" required></label>
+      <button class="button-primary" type="submit">Buat akun</button>
+    </form>
+    <form id="forgot-form" class="account-form" hidden>
+      <p class="section-help">Kami akan mengirim tautan pemulihan ke email yang terdaftar.</p>
+      <label class="field"><span class="field-label">Email</span><input id="forgot-email" class="plain-input" type="email" autocomplete="email" maxlength="254" required></label>
+      <button class="button-primary" type="submit">Kirim tautan pemulihan</button>
+      <button id="back-to-login" class="text-button" type="button">Kembali ke masuk</button>
+    </form>
+    <form id="reset-form" class="account-form" hidden>
+      <p class="section-help">Pilih password baru untuk akunmu.</p>
+      <label class="field"><span class="field-label">Password baru (minimal 8 karakter)</span><input id="reset-password" class="plain-input" type="password" autocomplete="new-password" minlength="8" required></label>
+      <label class="field"><span class="field-label">Konfirmasi password baru</span><input id="reset-confirm-password" class="plain-input" type="password" autocomplete="new-password" minlength="8" required></label>
+      <button class="button-primary" type="submit">Simpan password baru</button>
+    </form>
+  </dialog>
+  <dialog id="profile-dialog" class="account-dialog profile-dialog">
+    <div class="dialog-head">
+      <div><p class="eyebrow">PENGATURAN AKUN</p><h2>Profil pengguna</h2></div>
+      <button id="profile-dialog-close" class="close-button" type="button" aria-label="Tutup">×</button>
+    </div>
+    <div class="profile-summary"><img id="profile-avatar-preview" alt="Foto profil" hidden><span id="profile-avatar-placeholder" aria-hidden="true">S</span><div><strong id="profile-email"></strong><span>Email akun</span></div></div>
+    <form id="profile-form" class="account-form">
+      <label class="field"><span class="field-label">Nama lengkap</span><input id="profile-name" class="plain-input" type="text" autocomplete="name" maxlength="80" required></label>
+      <label class="field"><span class="field-label">Foto profil (JPG, PNG, atau WebP; maksimal 5 MB)</span><input id="profile-avatar" class="plain-input file-input" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <button class="button-primary" type="submit">Simpan profil</button>
+    </form>
+    <form id="change-password-form" class="account-form account-divider">
+      <h3>Ganti password</h3>
+      <label class="field"><span class="field-label">Password baru</span><input id="change-password" class="plain-input" type="password" autocomplete="new-password" minlength="8" required></label>
+      <label class="field"><span class="field-label">Konfirmasi password baru</span><input id="change-confirm-password" class="plain-input" type="password" autocomplete="new-password" minlength="8" required></label>
+      <button class="button-secondary" type="submit">Ganti password</button>
+    </form>
+    <div class="account-danger account-divider">
+      <h3>Hapus akun</h3>
+      <p>Penghapusan akun menghapus transaksi, anggaran, target, profil, dan foto profil secara permanen.</p>
+      <button id="delete-account" class="button-danger" type="button">Hapus akun saya</button>
+    </div>
+  </dialog>
+</body>
+</html>

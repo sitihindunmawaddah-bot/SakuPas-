@@ -1,0 +1,4 @@
+/assets/js/supabase-config.json
+/.env
+/.env.*
+/supabase/.env.local

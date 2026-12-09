@@ -1,0 +1,535 @@
+
+[
+  {
+    "id": "aceh",
+    "nama_daerah": "Aceh",
+    "umr": 4197000,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "sumatera-utara",
+    "nama_daerah": "Sumatera Utara",
+    "umr": 3410000,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "sumatera-barat",
+    "nama_daerah": "Sumatera Barat",
+    "umr": 3383258,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "riau",
+    "nama_daerah": "Riau",
+    "umr": 4031142,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "jambi",
+    "nama_daerah": "Jambi",
+    "umr": 3711516,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "sumatera-selatan",
+    "nama_daerah": "Sumatera Selatan",
+    "umr": 4210059,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "bengkulu",
+    "nama_daerah": "Bengkulu",
+    "umr": 3059085,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "lampung",
+    "nama_daerah": "Lampung",
+    "umr": 3285152,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "bangka-belitung",
+    "nama_daerah": "Bangka Belitung",
+    "umr": 4299000,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "kepulauan-riau",
+    "nama_daerah": "Kepulauan Riau",
+    "umr": 4031142,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "jakarta",
+    "nama_daerah": "DKI Jakarta",
+    "umr": 6136941,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya awal dapat disesuaikan dengan kondisi setempat.",
+    "estimasi_dasar": {
+      "kos": 1800000,
+      "makan": 1600000,
+      "transport": 700000,
+      "utilitas_kuota": 450000
+    }
+  },
+  {
+    "id": "jawa-barat",
+    "nama_daerah": "Jawa Barat",
+    "umr": 3000000,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya dasar menggunakan gambaran Kota Bandung.",
+    "estimasi_dasar": {
+      "kos": 1100000,
+      "makan": 1200000,
+      "transport": 450000,
+      "utilitas_kuota": 350000
+    }
+  },
+  {
+    "id": "jawa-tengah",
+    "nama_daerah": "Jawa Tengah",
+    "umr": 2655454,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "di-yogyakarta",
+    "nama_daerah": "DI Yogyakarta",
+    "umr": 2725000,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya dasar menggunakan gambaran Kota Yogyakarta.",
+    "estimasi_dasar": {
+      "kos": 900000,
+      "makan": 1000000,
+      "transport": 350000,
+      "utilitas_kuota": 300000
+    }
+  },
+  {
+    "id": "jawa-timur",
+    "nama_daerah": "Jawa Timur",
+    "umr": 2730000,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya dasar menggunakan gambaran Kota Surabaya.",
+    "estimasi_dasar": {
+      "kos": 1100000,
+      "makan": 1300000,
+      "transport": 500000,
+      "utilitas_kuota": 350000
+    }
+  },
+  {
+    "id": "banten",
+    "nama_daerah": "Banten",
+    "umr": 3372828,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "bali",
+    "nama_daerah": "Bali",
+    "umr": 4559287,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "nusa-tenggara-barat",
+    "nama_daerah": "Nusa Tenggara Barat",
+    "umr": 2921059,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "nusa-tenggara-timur",
+    "nama_daerah": "Nusa Tenggara Timur",
+    "umr": 2602441,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "kalimantan-barat",
+    "nama_daerah": "Kalimantan Barat",
+    "umr": 3054552,
+    "umr_tahun": 2026,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Artikel mencantumkan nilai ini sebagai umr terakhir tahun 2026.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "kalimantan-tengah",
+    "nama_daerah": "Kalimantan Tengah",
+    "umr": 3949697,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "kalimantan-selatan",
+    "nama_daerah": "Kalimantan Selatan",
+    "umr": 4055221,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "kalimantan-timur",
+    "nama_daerah": "Kalimantan Timur",
+    "umr": 4046360,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "kalimantan-utara",
+    "nama_daerah": "Kalimantan Utara",
+    "umr": 4027901,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "sulawesi-utara",
+    "nama_daerah": "Sulawesi Utara",
+    "umr": 4323465,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "sulawesi-tengah",
+    "nama_daerah": "Sulawesi Tengah",
+    "umr": 3453372,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "sulawesi-selatan",
+    "nama_daerah": "Sulawesi Selatan",
+    "umr": 4233913,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "sulawesi-tenggara",
+    "nama_daerah": "Sulawesi Tenggara",
+    "umr": 3306496,
+    "umr_tahun": 2026,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Artikel mencantumkan nilai ini sebagai umr terakhir tahun 2026.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "gorontalo",
+    "nama_daerah": "Gorontalo",
+    "umr": 3748000,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "sulawesi-barat",
+    "nama_daerah": "Sulawesi Barat",
+    "umr": 3502000,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "maluku",
+    "nama_daerah": "Maluku",
+    "umr": 3584844,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "maluku-utara",
+    "nama_daerah": "Maluku Utara",
+    "umr": 3650650,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "papua-barat",
+    "nama_daerah": "Papua Barat",
+    "umr": 4118000,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "papua-barat-daya",
+    "nama_daerah": "Papua Barat Daya",
+    "umr": 4042500,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "papua",
+    "nama_daerah": "Papua",
+    "umr": 4661424,
+    "umr_tahun": 2027,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Estimasi biaya hidup belum tersedia.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "papua-selatan",
+    "nama_daerah": "Papua Selatan",
+    "umr": 4508100,
+    "umr_tahun": 2026,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Artikel mencantumkan nilai ini sebagai umr terakhir tahun 2026.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "papua-tengah",
+    "nama_daerah": "Papua Tengah",
+    "umr": 4285848,
+    "umr_tahun": 2026,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Artikel mencantumkan nilai ini sebagai umr terakhir tahun 2026.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  },
+  {
+    "id": "papua-pegunungan",
+    "nama_daerah": "Papua Pegunungan",
+    "umr": 4508714,
+    "umr_tahun": 2026,
+    "sumber_url": "https://www.hukumonline.com/berita/a/umr-2027-se-Indonesia-lt6b05767464de8/",
+    "catatan_lokal": "Artikel mencantumkan nilai ini sebagai umr terakhir tahun 2026.",
+    "estimasi_dasar": {
+      "kos": null,
+      "makan": null,
+      "transport": null,
+      "utilitas_kuota": null
+    }
+  }
+]
